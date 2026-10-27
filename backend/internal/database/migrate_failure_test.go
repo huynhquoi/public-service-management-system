@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/database"
-	"github.com/quoihv-3696/public-service-management-system/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/database"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
 )
 
 // Khi dữ liệu cũ vi phạm một CHECK chưa có, Migrate phải báo lỗi có tên ràng buộc chứ không im lặng bỏ qua.

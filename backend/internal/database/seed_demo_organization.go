@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	m "github.com/quoihv-3696/public-service-management-system/internal/models"
+	m "github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 )
 
 // demoOrganization giữ các bản ghi demo đã tạo, tra theo mã / khóa ngắn để seed hồ sơ.

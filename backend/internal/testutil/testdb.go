@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/database"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/database"
 )
 
 const (

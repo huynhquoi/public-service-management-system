@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/models"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 )
 
 // ApplicationCodeSequence cấp số thứ tự cho mã hồ sơ, an toàn khi nhiều người nộp cùng lúc.

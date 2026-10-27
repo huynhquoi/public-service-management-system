@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/models"
-	"github.com/quoihv-3696/public-service-management-system/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
 )
 
 // sameJSON so sánh hai chuỗi JSON theo nội dung, vì jsonb tự chuẩn hóa khoảng trắng và thứ tự khóa.

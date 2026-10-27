@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/database"
-	"github.com/quoihv-3696/public-service-management-system/internal/models"
-	"github.com/quoihv-3696/public-service-management-system/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/database"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
 )
 
 // SeedStatuses phải ghi đè dòng bị sửa tay và chèn lại dòng bị xóa, để bảng tra cứu luôn đúng định nghĩa.

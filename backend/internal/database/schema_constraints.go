@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	m "github.com/quoihv-3696/public-service-management-system/internal/models"
+	m "github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 )
 
 // constraint là một ràng buộc thêm sau AutoMigrate. Chỉ được tạo khi chưa tồn tại,

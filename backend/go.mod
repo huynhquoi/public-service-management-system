@@ -1,4 +1,4 @@
-module github.com/quoihv-3696/public-service-management-system
+module github.com/quoihv-3696/public-service-management-system/backend
 
 go 1.27.1
 

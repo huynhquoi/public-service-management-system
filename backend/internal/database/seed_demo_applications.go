@@ -5,7 +5,7 @@ import (
 
 	"gorm.io/gorm"
 
-	m "github.com/quoihv-3696/public-service-management-system/internal/models"
+	m "github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 )
 
 // demoStep là một thao tác của cán bộ sau khi hồ sơ được nộp.

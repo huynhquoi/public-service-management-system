@@ -9,7 +9,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/models"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 )
 
 // SeedPassword là mật khẩu của mọi tài khoản demo (không áp dụng cho super admin lấy từ env).

@@ -7,7 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
 )
 
 // schemaFixture là bộ bản ghi tối thiểu, tạo bằng SQL thô để kiểm ràng buộc ở tầng DB.

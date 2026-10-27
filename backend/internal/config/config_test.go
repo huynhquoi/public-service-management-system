@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/config"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/config"
 )
 
 func TestLoad_DefaultsWhenEnvFileMissing(t *testing.T) {

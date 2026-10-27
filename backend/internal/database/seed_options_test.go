@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/database"
-	"github.com/quoihv-3696/public-service-management-system/internal/models"
-	"github.com/quoihv-3696/public-service-management-system/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/database"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
 )
 
 func hasWarning(warnings []string, fragment string) bool {

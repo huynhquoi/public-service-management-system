@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/quoihv-3696/public-service-management-system/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
 )
 
 // wantForeignKeys là khóa ngoại theo docs/database-erd.md mục 3: tên ràng buộc → hành vi ON DELETE.
