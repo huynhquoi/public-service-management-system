@@ -17,7 +17,11 @@ import (
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/cache"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/config"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/database"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/server"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/services"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/storage"
 )
 
 // @title						Public Service Management System API
@@ -54,9 +58,21 @@ func main() {
 		log.Fatalf("cấu hình JWT: %v", err)
 	}
 
+	files, err := storage.NewLocal(cfg.StorageDir, cfg.MaxUploadBytes())
+	if err != nil {
+		log.Fatalf("cấu hình lưu trữ tệp: %v", err)
+	}
+	smtp, err := mailer.NewSMTP(cfg.SMTPAddr, cfg.MailFrom)
+	if err != nil {
+		log.Fatalf("cấu hình email: %v", err)
+	}
+	emails := services.NewNotificationEmailer(smtp, repository.NewApplicationSubmissionRepository(db))
+
 	e := server.New(server.Deps{
 		DB:             db,
 		MaxUploadBytes: cfg.MaxUploadBytes(),
+		Storage:        files,
+		Emails:         emails,
 		JWT:            jwt,
 		Blacklist:      auth.NewRedisBlacklist(rdb),
 		LoginThrottle:  auth.NewRedisLoginThrottle(rdb),
@@ -77,6 +93,7 @@ func main() {
 		},
 	}
 	err = sc.Start(ctx, e)
+	emails.Wait() // chờ email xác nhận đang gửi trước khi đóng kết nối
 	_ = rdb.Close()
 	if sqlDB, dbErr := db.DB(); dbErr == nil {
 		_ = sqlDB.Close()
