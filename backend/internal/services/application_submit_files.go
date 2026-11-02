@@ -12,7 +12,7 @@ import (
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/storage"
 )
 
-// SubmitPart là một ô tệp (file_1..file_10) của form nộp hồ sơ: tên ô, tên tệp gốc và nội dung.
+// SubmitPart là một ô tệp (file_1..file_N, N = dto.MaxApplicationFiles) của form nộp hồ sơ: tên ô, tên tệp gốc và nội dung.
 type SubmitPart struct {
 	Name     string
 	FileName string
