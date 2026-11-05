@@ -1,0 +1,17 @@
+package server
+
+import (
+	"github.com/labstack/echo/v5"
+
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/handlers"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/services"
+)
+
+// registerImportRoutes: file mẫu và import CSV, chỉ super admin. :entity lạ do handler trả 404.
+func registerImportRoutes(superAdmin *echo.Group, deps Deps, activity *services.ActivityLogService) {
+	im := handlers.NewAdminImportHandler(services.NewImportService(repository.NewImportRepository(deps.DB), activity,
+		deps.DefaultUserPassword))
+	superAdmin.GET("/import/:entity/template", im.Template)
+	superAdmin.POST("/import/:entity", im.Import, ImportLimits())
+}
