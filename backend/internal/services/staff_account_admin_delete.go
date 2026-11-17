@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/apperr"
+	"github.com/quoihv-3696/public-service-management-system/backend/internal/auth"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
 )
@@ -51,6 +52,7 @@ func (s *StaffAccountAdminService) Delete(ctx context.Context, actorID, id uint)
 	if err != nil {
 		return err
 	}
+	s.revoker.RevokeAllNow(ctx, auth.TokenStaff, id)
 	s.log(ctx, models.ActionStaffAccountDelete, staff, "Xóa tài khoản cán bộ %s (%s)", staff.FullName, staff.Email)
 	return nil
 }
