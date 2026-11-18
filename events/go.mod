@@ -1,0 +1,5 @@
+module github.com/quoihv-3696/public-service-management-system/events
+
+go 1.27.1
+
+require github.com/golang-jwt/jwt/v5 v5.3.1
