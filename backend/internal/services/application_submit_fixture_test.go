@@ -10,12 +10,12 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/formschema"
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/services"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/storage"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // submitFixture: dịch vụ KS của phòng TP có form 5 trường (họ tên, ngày sinh, cam kết, ct01 một tệp, proof nhiều tệp),

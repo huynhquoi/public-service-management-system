@@ -10,13 +10,13 @@ import (
 
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/dto"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/formschema"
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/server"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/services"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/storage"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 const submitPath = "/api/applications"

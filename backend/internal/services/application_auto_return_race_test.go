@@ -6,10 +6,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/services"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/storage"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // gateMailer chặn Send tới khi mở cổng rồi gửi thật (FakeMailer), để test điều khiển thời điểm email "đến nơi".

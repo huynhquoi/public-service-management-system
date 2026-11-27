@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // onSent panic không được giết worker hay để pending treo: Wait phải trả về và email sau vẫn được gửi.
