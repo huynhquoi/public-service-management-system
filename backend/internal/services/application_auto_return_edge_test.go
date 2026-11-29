@@ -3,12 +3,12 @@ package services_test
 import (
 	"testing"
 
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/services"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/storage"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/testutil"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // D4: emailer nil → tắt tự trả, chỉ trả tay.

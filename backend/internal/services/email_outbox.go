@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // Giới hạn gửi email: SMTP chậm không giữ worker mãi; hàng đợi và số worker cố định để một đợt email lớn không sinh

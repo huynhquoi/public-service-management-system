@@ -3,9 +3,9 @@ package services
 import (
 	"log/slog"
 
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/emailtemplate"
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
+	"github.com/quoihv-3696/public-service-management-system/events/emailtemplate"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // AccountEmailer gửi email thông tin đăng nhập (tên đăng nhập, mật khẩu tạm, link đăng nhập) khi super admin tạo

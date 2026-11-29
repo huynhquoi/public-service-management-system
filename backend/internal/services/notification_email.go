@@ -5,10 +5,11 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/emailtemplate"
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/repository"
+	"github.com/quoihv-3696/public-service-management-system/events"
+	"github.com/quoihv-3696/public-service-management-system/events/emailtemplate"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // Giới hạn ghi DB sau khi gửi email.
@@ -34,6 +35,12 @@ type NotificationEmailer struct {
 // NewNotificationEmailer: outbox nil → không gửi email; appBaseURL là APP_BASE_URL đã kiểm (config).
 func NewNotificationEmailer(outbox *EmailOutbox, appBaseURL string, store *repository.ApplicationStore, activity ActivityRecorder) *NotificationEmailer {
 	return &NotificationEmailer{outbox: outbox, links: appLinks{base: appBaseURL}, store: store, activity: activity, now: time.Now}
+}
+
+// EmailBlock: chế độ memory gửi email trong tiến trình nên payload event không mang việc gửi (Deliver=false, không
+// có dữ liệu cá nhân).
+func (e *NotificationEmailer) EmailBlock(*models.Citizen, string) *events.EmailDelivery {
+	return &events.EmailDelivery{}
 }
 
 // WillEmail cho biết thông báo gửi tới citizen có được xếp hàng gửi email không (có bộ gửi, công dân bật nhận email

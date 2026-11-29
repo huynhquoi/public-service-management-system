@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/quoihv-3696/public-service-management-system/backend/internal/mailer"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/models"
 	"github.com/quoihv-3696/public-service-management-system/backend/internal/services"
+	"github.com/quoihv-3696/public-service-management-system/events/mailer"
 )
 
 // gatedMailer chặn mọi lần gửi tới khi mở cổng, rồi trả lỗi (để không đụng tới MarkEmailed / DB).
